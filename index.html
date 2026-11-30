@@ -824,7 +824,7 @@
       { id: "E09", lat: 11.532, lon: -73.498, depth: "~650 m", prio: false }
     ];
 
-    const DEFAULT_THRESHOLDS = { wWarn: 15, hWarn: 1.5, wBad: 22, hBad: 2.2 };
+    const DEFAULT_THRESHOLDS = { wWarn: 18, hWarn: 1.8, wBad: 22, hBad: 2.2 };
     const CACHE_TTL_MS = 45 * 60 * 1000; // 45 minutos
 
     const MODELS = {
@@ -1358,8 +1358,8 @@
 
     function saveConfig() {
       state.thresholds = {
-        wWarn: parseFloat(document.getElementById("th-w-warn").value) || 17,
-        hWarn: parseFloat(document.getElementById("th-h-warn").value) || 1.7,
+        wWarn: parseFloat(document.getElementById("th-w-warn").value) || 18,
+        hWarn: parseFloat(document.getElementById("th-h-warn").value) || 1.8,
         wBad: parseFloat(document.getElementById("th-w-bad").value) || 22,
         hBad: parseFloat(document.getElementById("th-h-bad").value) || 2.2
       };
