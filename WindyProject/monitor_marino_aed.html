@@ -1,920 +1,1106 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Monitor Marino AED — Caribe Colombiano</title>
-<style>
-/* Variables de diseño: tema claro de alto contraste legible bajo sol marino */
-:root {
-  --bg: #f1f5f9;
-  --surface: #ffffff;
-  --surface-alt: #f8fafc;
-  --primary: #0f3d5e;
-  --primary-light: #1e5f8c;
-  --text: #0f172a;
-  --muted: #475569;
-  --border: #cbd5e1;
-  --ok: #15803d;
-  --ok-bg: #dcfce7;
-  --warn: #b45309;
-  --warn-bg: #fef3c7;
-  --bad: #b91c1c;
-  --bad-bg: #fee2e2;
-  --wave: #0284c7;
-  --wind: #0f3d5e;
-  --radius: 10px;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.4;
-  padding-bottom: 40px;
-  -webkit-font-smoothing: antialiased;
-}
-.container { max-width: 1120px; margin: 0 auto; padding: 12px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitor Marino AED — Caribe Colombiano</title>
+  <style>
+    /* Variables de diseño: tema claro de alto contraste legible bajo sol marino */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #0f3d5e;
+      --primary-light: #1e5f8c;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --bad: #b91c1c;
+      --bad-bg: #fee2e2;
+      --wave: #0284c7;
+      --wind: #0f3d5e;
+      --radius: 10px;
+    }
 
-/* Encabezado compacto */
-header {
-  background: var(--primary);
-  color: #fff;
-  padding: 14px 12px;
-  border-bottom: 3px solid #09263b;
-}
-.header-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-.brand h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
-.brand-sub { font-size: 0.78rem; color: #cbd5e1; }
-.controls-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-/* Segmented control para modelos */
-.seg {
-  display: inline-flex;
-  background: rgba(255,255,255,0.14);
-  border-radius: 8px;
-  padding: 3px;
-}
-.seg button {
-  border: none;
-  background: transparent;
-  color: #e2e8f0;
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 6px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-.seg button.active {
-  background: #fff;
-  color: var(--primary);
-}
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+      padding-bottom: 40px;
+      -webkit-font-smoothing: antialiased;
+    }
 
-/* Botones */
-.btn {
-  border: 1px solid rgba(255,255,255,0.28);
-  background: rgba(255,255,255,0.12);
-  color: #fff;
-  font-size: 0.82rem;
-  font-weight: 600;
-  padding: 7px 11px;
-  border-radius: 8px;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.btn:hover { background: rgba(255,255,255,0.22); }
-.btn-wa {
-  background: #16a34a;
-  border-color: #15803d;
-  color: #fff;
-}
-.btn-wa:hover { background: #15803d; }
-.btn-secondary {
-  background: var(--surface);
-  color: var(--primary);
-  border: 1px solid var(--border);
-}
-.btn-secondary:hover { background: var(--surface-alt); }
-.btn-primary {
-  background: var(--primary);
-  color: #fff;
-  border: 1px solid var(--primary);
-}
-.btn-primary:hover { background: var(--primary-light); }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px;
+    }
 
-/* Barra de estado y filtro */
-.status-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--muted);
-}
-.badge.offline { background: var(--warn-bg); color: var(--warn); border-color: #fcd34d; }
-.badge.error { background: var(--bad-bg); color: var(--bad); border-color: #fca5a5; }
+    /* Encabezado compacto */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 12px;
+      border-bottom: 3px solid #09263b;
+    }
 
-.filter-seg {
-  display: inline-flex;
-  background: #e2e8f0;
-  border-radius: 8px;
-  padding: 3px;
-}
-.filter-seg button {
-  border: none;
-  background: transparent;
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 6px 10px;
-  border-radius: 6px;
-  cursor: pointer;
-}
-.filter-seg button.active {
-  background: var(--surface);
-  color: var(--primary);
-  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
-}
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
 
-/* Grid de tarjetas de estaciones */
-.cards-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-@media (min-width: 640px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 900px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
-.cards-grid.all-mode { grid-template-columns: 1fr; }
-@media (min-width: 640px) { .cards-grid.all-mode { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 960px) { .cards-grid.all-mode { grid-template-columns: repeat(4, 1fr); } }
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
 
-.card {
-  background: var(--surface);
-  border: 2px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px;
-  cursor: pointer;
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-.card:hover { border-color: var(--primary-light); }
-.card.selected {
-  border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(15, 61, 94, 0.15);
-}
-.card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-}
-.st-name { font-size: 1.05rem; font-weight: 800; color: var(--primary); }
-.st-depth { font-size: 0.72rem; color: var(--muted); font-weight: 500; margin-left: 4px; }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
 
-/* Píldora semáforo */
-.pill {
-  font-size: 0.74rem;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.pill.ok { background: var(--ok-bg); color: var(--ok); }
-.pill.warn { background: var(--warn-bg); color: var(--warn); }
-.pill.bad { background: var(--bad-bg); color: var(--bad); }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
 
-.metrics-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-.metric-box {
-  background: var(--surface-alt);
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 8px;
-}
-.metric-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-.metric-val {
-  font-size: 1.25rem;
-  font-weight: 800;
-  color: var(--text);
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 2px;
-}
-.metric-unit { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
-.arrow {
-  display: inline-block;
-  font-size: 0.95rem;
-  line-height: 1;
-  color: var(--primary);
-}
+    /* Segmented control para modelos */
+    .seg {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 3px;
+    }
 
-.spark-wrap {
-  width: 100%;
-  height: 36px;
-  display: block;
-}
-.spark-legend {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.68rem;
-  color: var(--muted);
-  margin-top: 2px;
-}
+    .seg button {
+      border: none;
+      background: transparent;
+      color: #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
 
-/* Panel principal de tabla horaria */
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 14px;
-  margin-bottom: 14px;
-}
-.panel-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.panel-title { font-size: 1rem; font-weight: 700; color: var(--primary); }
-.toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+    .seg button.active {
+      background: #fff;
+      color: var(--primary);
+    }
 
-.table-wrap {
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.86rem;
-}
-th, td {
-  padding: 8px 6px;
-  text-align: left;
-  border-bottom: 1px solid #e2e8f0;
-  white-space: nowrap;
-}
-th {
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: var(--surface-alt);
-  font-weight: 700;
-}
-tr.now-row { background: #eff6ff; font-weight: 700; }
-.dot {
-  display: inline-block;
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  vertical-align: middle;
-}
-.dot.ok { background: var(--ok); }
-.dot.warn { background: #f59e0b; }
-.dot.bad { background: var(--bad); }
+    /* Botones */
+    .btn {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
 
-/* Secciones plegables (<details>) */
-details.accordion {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  margin-bottom: 12px;
-  overflow: hidden;
-}
-details.accordion summary {
-  list-style: none;
-  padding: 13px 14px;
-  font-weight: 700;
-  font-size: 0.94rem;
-  color: var(--primary);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: var(--surface-alt);
-  user-select: none;
-}
-details.accordion summary::-webkit-details-marker { display: none; }
-details.accordion summary::after {
-  content: "▸";
-  font-size: 1rem;
-  transition: transform 0.15s;
-}
-details.accordion[open] summary::after { transform: rotate(90deg); }
-details.accordion[open] summary { border-bottom: 1px solid var(--border); }
-.acc-body { padding: 14px; }
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
 
-/* Gráficos SVG analista */
-.chart-box {
-  position: relative;
-  margin-bottom: 14px;
-}
-.chart-title {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--primary);
-  margin-bottom: 4px;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.chart-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  background: #fcfdff;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  touch-action: pan-y;
-}
-.tooltip {
-  position: absolute;
-  pointer-events: none;
-  background: rgba(15, 23, 42, 0.94);
-  color: #fff;
-  font-size: 0.75rem;
-  padding: 6px 9px;
-  border-radius: 6px;
-  display: none;
-  z-index: 10;
-  white-space: nowrap;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-}
-.note {
-  font-size: 0.76rem;
-  color: var(--muted);
-  background: var(--surface-alt);
-  border-left: 3px solid var(--primary);
-  padding: 7px 10px;
-  border-radius: 4px;
-  margin-bottom: 10px;
-}
+    .btn-wa {
+      background: #16a34a;
+      border-color: #15803d;
+      color: #fff;
+    }
 
-/* Mapa esquemático SVG */
-.map-svg {
-  width: 100%;
-  max-width: 680px;
-  height: auto;
-  display: block;
-  margin: 0 auto;
-  background: #dbeafe;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-}
-.map-station { cursor: pointer; }
-.map-station text { font-size: 11px; font-weight: 700; fill: #0f172a; pointer-events: none; }
+    .btn-wa:hover {
+      background: #15803d;
+    }
 
-/* Formulario de configuración */
-.cfg-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 10px;
-  margin-bottom: 14px;
-}
-.field label {
-  display: block;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--muted);
-  margin-bottom: 4px;
-}
-.field input {
-  width: 100%;
-  padding: 7px 9px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 0.88rem;
-}
-.coord-input {
-  width: 96px;
-  padding: 5px 6px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  font-size: 0.82rem;
-}
-.cfg-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
 
-/* Toast de notificación (reemplaza alert) */
-#toast {
-  position: fixed;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #0f172a;
-  color: #fff;
-  padding: 9px 16px;
-  border-radius: 8px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s;
-  z-index: 100;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-}
-#toast.show { opacity: 1; }
-</style>
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    /* Barra de estado y filtro */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .badge.offline {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: #fcd34d;
+    }
+
+    .badge.error {
+      background: var(--bad-bg);
+      color: var(--bad);
+      border-color: #fca5a5;
+    }
+
+    .filter-seg {
+      display: inline-flex;
+      background: #e2e8f0;
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .filter-seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .filter-seg button.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Grid de tarjetas de estaciones */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .cards-grid.all-mode {
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 640px) {
+      .cards-grid.all-mode {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 960px) {
+      .cards-grid.all-mode {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .card:hover {
+      border-color: var(--primary-light);
+    }
+
+    .card.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 61, 94, 0.15);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .st-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .st-depth {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-left: 4px;
+    }
+
+    /* Píldora semáforo */
+    .pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .pill.ok {
+      background: var(--ok-bg);
+      color: var(--ok);
+    }
+
+    .pill.warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+
+    .pill.bad {
+      background: var(--bad-bg);
+      color: var(--bad);
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .metric-box {
+      background: var(--surface-alt);
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px;
+    }
+
+    .metric-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .metric-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .metric-unit {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .arrow {
+      display: inline-block;
+      font-size: 0.95rem;
+      line-height: 1;
+      color: var(--primary);
+    }
+
+    .spark-wrap {
+      width: 100%;
+      height: 36px;
+      display: block;
+    }
+
+    .spark-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Panel principal de tabla horaria */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th,
+    td {
+      padding: 8px 6px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+      white-space: nowrap;
+    }
+
+    th {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: var(--surface-alt);
+      font-weight: 700;
+    }
+
+    tr.now-row {
+      background: #eff6ff;
+      font-weight: 700;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      vertical-align: middle;
+    }
+
+    .dot.ok {
+      background: var(--ok);
+    }
+
+    .dot.warn {
+      background: #f59e0b;
+    }
+
+    .dot.bad {
+      background: var(--bad);
+    }
+
+    /* Secciones plegables (<details>) */
+    details.accordion {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    details.accordion summary {
+      list-style: none;
+      padding: 13px 14px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-alt);
+      user-select: none;
+    }
+
+    details.accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.accordion summary::after {
+      content: "▸";
+      font-size: 1rem;
+      transition: transform 0.15s;
+    }
+
+    details.accordion[open] summary::after {
+      transform: rotate(90deg);
+    }
+
+    details.accordion[open] summary {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .acc-body {
+      padding: 14px;
+    }
+
+    /* Gráficos SVG analista */
+    .chart-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .chart-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #fcfdff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      touch-action: pan-y;
+    }
+
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.94);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 6px 9px;
+      border-radius: 6px;
+      display: none;
+      z-index: 10;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border-left: 3px solid var(--primary);
+      padding: 7px 10px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    /* Mapa esquemático SVG */
+    .map-svg {
+      width: 100%;
+      max-width: 680px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      background: #dbeafe;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    .map-station {
+      cursor: pointer;
+    }
+
+    .map-station text {
+      font-size: 11px;
+      font-weight: 700;
+      fill: #0f172a;
+      pointer-events: none;
+    }
+
+    /* Formulario de configuración */
+    .cfg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    .coord-input {
+      width: 96px;
+      padding: 5px 6px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+
+    .cfg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Toast de notificación (reemplaza alert) */
+    #toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    #toast.show {
+      opacity: 1;
+    }
+  </style>
 </head>
+
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="brand">
-      <h1>Monitor Marino AED</h1>
-      <div class="brand-sub">Caribe Colombiano · Santa Marta – Riohacha</div>
-    </div>
-    <div class="controls-row">
-      <div class="seg" role="group" aria-label="Modelo meteorológico">
-        <button id="btn-ecmwf" class="active" onclick="setModel('ecmwf')">ECMWF (Rec.)</button>
-        <button id="btn-gfs" onclick="setModel('gfs')">NOAA GFS</button>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>Monitor Marino AED</h1>
+        <div class="brand-sub">Caribe Colombiano · Santa Marta – Riohacha</div>
       </div>
-      <button class="btn" id="btn-refresh" onclick="loadData(true)">↻ Actualizar</button>
-      <button class="btn btn-wa" onclick="copyWhatsApp()">📋 Copiar WhatsApp</button>
-    </div>
-  </div>
-</header>
-
-<main class="container">
-  <!-- Barra de estado de caché/consumo y filtro de estaciones -->
-  <div class="status-bar">
-    <div id="status-badge" class="badge">Cargando pronóstico…</div>
-    <div class="filter-seg" role="group" aria-label="Filtro de estaciones">
-      <button id="flt-prio" class="active" onclick="setFilter('prio')">Prioritarias (E04, E05, E07)</button>
-      <button id="flt-all" onclick="setFilter('all')">Todas (8 estaciones)</button>
-    </div>
-  </div>
-
-  <!-- 1. Tarjetas de resumen (Vista Móvil sin ruido) -->
-  <section id="cards-container" class="cards-grid" aria-label="Resumen de estaciones"></section>
-
-  <!-- 2. Tabla horaria limpia de la estación seleccionada -->
-  <section class="panel" aria-label="Pronóstico horario">
-    <div class="panel-head">
-      <div class="panel-title" id="table-title">Pronóstico horario — E04</div>
-      <div class="toggles">
-        <div class="filter-seg">
-          <button id="h-24" class="active" onclick="setHorizon(24)">24h</button>
-          <button id="h-48" onclick="setHorizon(48)">48h</button>
-          <button id="h-72" onclick="setHorizon(72)">72h</button>
+      <div class="controls-row">
+        <div class="seg" role="group" aria-label="Modelo meteorológico">
+          <button id="btn-ecmwf" class="active" onclick="setModel('ecmwf')">ECMWF (Rec.)</button>
+          <button id="btn-gfs" onclick="setModel('gfs')">NOAA GFS</button>
         </div>
-        <div class="filter-seg">
-          <button id="s-3" class="active" onclick="setStep(3)">Cada 3h</button>
-          <button id="s-1" onclick="setStep(1)">Cada 1h</button>
-        </div>
+        <button class="btn" id="btn-refresh" onclick="loadData(true)">↻ Actualizar</button>
+        <button class="btn btn-wa" onclick="copyWhatsApp()">📋 Copiar WhatsApp</button>
       </div>
     </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Hora (COL)</th>
-            <th>Estado</th>
-            <th>Viento (desde)</th>
-            <th>Altura Ola</th>
-          </tr>
-        </thead>
-        <tbody id="simple-tbody"></tbody>
-      </table>
+  </header>
+
+  <main class="container">
+    <!-- Barra de estado de caché/consumo y filtro de estaciones -->
+    <div class="status-bar">
+      <div id="status-badge" class="badge">Cargando pronóstico…</div>
+      <div class="filter-seg" role="group" aria-label="Filtro de estaciones">
+        <button id="flt-prio" class="active" onclick="setFilter('prio')">Prioritarias (E04, E05, E07)</button>
+        <button id="flt-all" onclick="setFilter('all')">Todas (8 estaciones)</button>
+      </div>
     </div>
-  </section>
 
-  <!-- Sección Plegable 1: Modo Analista -->
-  <details class="accordion" id="acc-analyst">
-    <summary>📊 Detalles técnicos y gráficas (Modo Analista)</summary>
-    <div class="acc-body">
-      <div class="note">
-        <strong>Convención de direcciones:</strong> Las flechas de <strong>viento</strong> indican <em>desde dónde</em> sopla (convención meteorológica). Las flechas de <strong>corriente marina</strong> indican <em>hacia dónde</em> fluye el agua (convención oceanográfica).
-      </div>
+    <!-- 1. Tarjetas de resumen (Vista Móvil sin ruido) -->
+    <section id="cards-container" class="cards-grid" aria-label="Resumen de estaciones"></section>
 
-      <div class="chart-box" id="wind-chart-box">
-        <div class="chart-title">
-          <span id="wind-chart-label">Viento sostenido y Rachas (72h) — E04</span>
-          <span style="font-weight:500;color:#475569">━ Viento &nbsp; ┈ Rachas (kt)</span>
+    <!-- 2. Tabla horaria limpia de la estación seleccionada -->
+    <section class="panel" aria-label="Pronóstico horario">
+      <div class="panel-head">
+        <div class="panel-title" id="table-title">Pronóstico horario — E04</div>
+        <div class="toggles">
+          <div class="filter-seg">
+            <button id="h-24" class="active" onclick="setHorizon(24)">24h</button>
+            <button id="h-48" onclick="setHorizon(48)">48h</button>
+            <button id="h-72" onclick="setHorizon(72)">72h</button>
+          </div>
+          <div class="filter-seg">
+            <button id="s-3" class="active" onclick="setStep(3)">Cada 3h</button>
+            <button id="s-1" onclick="setStep(1)">Cada 1h</button>
+          </div>
         </div>
-        <svg id="wind-svg" class="chart-svg" viewBox="0 0 700 180"></svg>
-        <div id="wind-tip" class="tooltip"></div>
       </div>
-
-      <div class="chart-box" id="wave-chart-box">
-        <div class="chart-title">
-          <span id="wave-chart-label">Altura de Ola y Mar de Fondo / Swell (72h) — E04</span>
-          <span style="font-weight:500;color:#475569">━ Ola total &nbsp; ┈ Swell (m)</span>
-        </div>
-        <svg id="wave-svg" class="chart-svg" viewBox="0 0 700 180"></svg>
-        <div id="wave-tip" class="tooltip"></div>
-      </div>
-
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>Hora</th>
-              <th>Viento</th>
-              <th>Rachas</th>
-              <th>Dir°</th>
-              <th>Ola</th>
-              <th>Periodo</th>
-              <th>Ola Viento</th>
-              <th>Swell</th>
-              <th>Lluvia</th>
-              <th>Corriente (hacia)</th>
+              <th>Hora (COL)</th>
+              <th>Estado</th>
+              <th>Viento (desde)</th>
+              <th>Altura Ola</th>
             </tr>
           </thead>
-          <tbody id="tech-tbody"></tbody>
+          <tbody id="simple-tbody"></tbody>
         </table>
       </div>
-    </div>
-  </details>
+    </section>
 
-  <!-- Sección Plegable 2: Mapa esquemático SVG (0 KB) -->
-  <details class="accordion" id="acc-map">
-    <summary>🗺️ Mapa esquemático de estaciones (0 KB)</summary>
-    <div class="acc-body">
-      <div class="note">Toca cualquier estación en el mapa para seleccionarla y ver su pronóstico detallado.</div>
-      <svg id="map-svg" class="map-svg" viewBox="0 0 600 400" role="img" aria-label="Mapa esquemático de estaciones AED"></svg>
-    </div>
-  </details>
+    <!-- Sección Plegable 1: Modo Analista -->
+    <details class="accordion" id="acc-analyst">
+      <summary>📊 Detalles técnicos y gráficas (Modo Analista)</summary>
+      <div class="acc-body">
+        <div class="note">
+          <strong>Convención de direcciones:</strong> Las flechas de <strong>viento</strong> indican <em>desde
+            dónde</em> sopla (convención meteorológica). Las flechas de <strong>corriente marina</strong> indican
+          <em>hacia dónde</em> fluye el agua (convención oceanográfica).
+        </div>
 
-  <!-- Sección Plegable 3: Configuración -->
-  <details class="accordion" id="acc-cfg">
-    <summary>⚙️ Configurar umbrales y coordenadas GPS</summary>
-    <div class="acc-body">
-      <div class="cfg-grid">
-        <div class="field">
-          <label for="th-w-warn">Precaución Viento (kt ≥)</label>
-          <input type="number" step="0.5" id="th-w-warn">
+        <div class="chart-box" id="wind-chart-box">
+          <div class="chart-title">
+            <span id="wind-chart-label">Viento sostenido y Rachas (72h) — E04</span>
+            <span style="font-weight:500;color:#475569">━ Viento &nbsp; ┈ Rachas (kt)</span>
+          </div>
+          <svg id="wind-svg" class="chart-svg" viewBox="0 0 700 180"></svg>
+          <div id="wind-tip" class="tooltip"></div>
         </div>
-        <div class="field">
-          <label for="th-h-warn">Precaución Ola (m ≥)</label>
-          <input type="number" step="0.1" id="th-h-warn">
+
+        <div class="chart-box" id="wave-chart-box">
+          <div class="chart-title">
+            <span id="wave-chart-label">Altura de Ola y Mar de Fondo / Swell (72h) — E04</span>
+            <span style="font-weight:500;color:#475569">━ Ola total &nbsp; ┈ Swell (m)</span>
+          </div>
+          <svg id="wave-svg" class="chart-svg" viewBox="0 0 700 180"></svg>
+          <div id="wave-tip" class="tooltip"></div>
         </div>
-        <div class="field">
-          <label for="th-w-bad">Adverso Viento (kt ≥)</label>
-          <input type="number" step="0.5" id="th-w-bad">
-        </div>
-        <div class="field">
-          <label for="th-h-bad">Adverso Ola (m ≥)</label>
-          <input type="number" step="0.1" id="th-h-bad">
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Hora</th>
+                <th>Viento</th>
+                <th>Rachas</th>
+                <th>Dir°</th>
+                <th>Ola</th>
+                <th>Periodo</th>
+                <th>Ola Viento</th>
+                <th>Swell</th>
+                <th>Lluvia</th>
+                <th>Corriente (hacia)</th>
+              </tr>
+            </thead>
+            <tbody id="tech-tbody"></tbody>
+          </table>
         </div>
       </div>
+    </details>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Estación</th>
-              <th>Prof.</th>
-              <th>Latitud (N)</th>
-              <th>Longitud (W)</th>
-            </tr>
-          </thead>
-          <tbody id="cfg-tbody"></tbody>
-        </table>
+    <!-- Sección Plegable 2: Mapa esquemático SVG (0 KB) -->
+    <details class="accordion" id="acc-map">
+      <summary>🗺️ Mapa esquemático de estaciones (0 KB)</summary>
+      <div class="acc-body">
+        <div class="note">Toca cualquier estación en el mapa para seleccionarla y ver su pronóstico detallado.</div>
+        <svg id="map-svg" class="map-svg" viewBox="0 0 600 400" role="img"
+          aria-label="Mapa esquemático de estaciones AED"></svg>
       </div>
+    </details>
 
-      <div class="cfg-actions">
-        <button class="btn btn-primary" onclick="saveConfig()">Guardar cambios</button>
-        <button class="btn btn-secondary" onclick="resetConfig()">Restaurar originales</button>
+    <!-- Sección Plegable 3: Configuración -->
+    <details class="accordion" id="acc-cfg">
+      <summary>⚙️ Configurar umbrales y coordenadas GPS</summary>
+      <div class="acc-body">
+        <div class="cfg-grid">
+          <div class="field">
+            <label for="th-w-warn">Precaución Viento (kt ≥)</label>
+            <input type="number" step="0.5" id="th-w-warn">
+          </div>
+          <div class="field">
+            <label for="th-h-warn">Precaución Ola (m ≥)</label>
+            <input type="number" step="0.1" id="th-h-warn">
+          </div>
+          <div class="field">
+            <label for="th-w-bad">Adverso Viento (kt ≥)</label>
+            <input type="number" step="0.5" id="th-w-bad">
+          </div>
+          <div class="field">
+            <label for="th-h-bad">Adverso Ola (m ≥)</label>
+            <input type="number" step="0.1" id="th-h-bad">
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Estación</th>
+                <th>Prof.</th>
+                <th>Latitud (N)</th>
+                <th>Longitud (W)</th>
+              </tr>
+            </thead>
+            <tbody id="cfg-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="cfg-actions">
+          <button class="btn btn-primary" onclick="saveConfig()">Guardar cambios</button>
+          <button class="btn btn-secondary" onclick="resetConfig()">Restaurar originales</button>
+        </div>
       </div>
-    </div>
-  </details>
-</main>
+    </details>
+  </main>
 
-<div id="toast" role="status" aria-live="polite"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
 
-<script>
-// --- Configuración base y estado global ---
-const DEFAULT_STATIONS = [
-  { id: "E01", lat: 12.002, lon: -73.663, depth: "~1950 m", prio: false },
-  { id: "E02", lat: 11.864, lon: -73.705, depth: "~1750 m", prio: false },
-  { id: "E03", lat: 11.839, lon: -73.579, depth: "~1750 m", prio: false },
-  { id: "E04", lat: 11.738, lon: -73.836, depth: "~1500 m", prio: true  },
-  { id: "E05", lat: 11.688, lon: -73.677, depth: "~1400 m", prio: true  },
-  { id: "E06", lat: 11.681, lon: -73.499, depth: "~1250 m", prio: false },
-  { id: "E07", lat: 11.596, lon: -73.823, depth: "~950 m",  prio: true  },
-  { id: "E09", lat: 11.532, lon: -73.498, depth: "~650 m",  prio: false }
-];
+  <script>
+    // --- Configuración base y estado global ---
+    const DEFAULT_STATIONS = [
+      { id: "E01", lat: 12.002, lon: -73.663, depth: "~1950 m", prio: false },
+      { id: "E02", lat: 11.864, lon: -73.705, depth: "~1750 m", prio: false },
+      { id: "E03", lat: 11.839, lon: -73.579, depth: "~1750 m", prio: false },
+      { id: "E04", lat: 11.738, lon: -73.836, depth: "~1500 m", prio: true },
+      { id: "E05", lat: 11.688, lon: -73.677, depth: "~1400 m", prio: true },
+      { id: "E06", lat: 11.681, lon: -73.499, depth: "~1250 m", prio: false },
+      { id: "E07", lat: 11.596, lon: -73.823, depth: "~950 m", prio: true },
+      { id: "E09", lat: 11.532, lon: -73.498, depth: "~650 m", prio: false }
+    ];
 
-const DEFAULT_THRESHOLDS = { wWarn: 15, hWarn: 1.5, wBad: 22, hBad: 2.2 };
-const CACHE_TTL_MS = 45 * 60 * 1000; // 45 minutos
+    const DEFAULT_THRESHOLDS = { wWarn: 15, hWarn: 1.5, wBad: 22, hBad: 2.2 };
+    const CACHE_TTL_MS = 45 * 60 * 1000; // 45 minutos
 
-const MODELS = {
-  ecmwf: { label: "ECMWF", forecast: "ecmwf_ifs", marine: "ecmwf_wam025" },
-  gfs:   { label: "NOAA GFS", forecast: "gfs_seamless", marine: "ncep_gfswave016" }
-};
+    const MODELS = {
+      ecmwf: { label: "ECMWF", forecast: "ecmwf_ifs", marine: "ecmwf_wam025" },
+      gfs: { label: "NOAA GFS", forecast: "gfs_seamless", marine: "ncep_gfswave016" }
+    };
 
-let state = {
-  stations: loadJSON("aed_stations_v1", DEFAULT_STATIONS),
-  thresholds: loadJSON("aed_thresholds_v1", DEFAULT_THRESHOLDS),
-  model: "ecmwf",
-  filter: "prio",
-  selectedId: "E04",
-  horizon: 24,
-  step: window.innerWidth < 768 ? 3 : 3,
-  data: null, // { byId: { E01: { times, wind, gusts, wdir, rain, wave, period, wwave, swell, cvel, cdir } }, updatedAt, bytes, offline }
-  nowIdx: 0
-};
+    let state = {
+      stations: loadJSON("aed_stations_v1", DEFAULT_STATIONS),
+      thresholds: loadJSON("aed_thresholds_v1", DEFAULT_THRESHOLDS),
+      model: "ecmwf",
+      filter: "prio",
+      selectedId: "E04",
+      horizon: 24,
+      step: window.innerWidth < 768 ? 3 : 3,
+      data: null, // { byId: { E01: { times, wind, gusts, wdir, rain, wave, period, wwave, swell, cvel, cdir } }, updatedAt, bytes, offline }
+      nowIdx: 0
+    };
 
-// --- Utilidades ---
-function loadJSON(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
-  } catch (e) {
-    return JSON.parse(JSON.stringify(fallback));
-  }
-}
-
-function showToast(msg) {
-  const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
-}
-
-function fmt(val, dec = 1) {
-  return (val === null || val === undefined || Number.isNaN(val)) ? "—" : Number(val).toFixed(dec);
-}
-
-// Obtiene cadena YYYY-MM-DDTHH:00 en hora Colombia (America/Bogota, UTC-5 fijo)
-function getBogotaNowPrefix() {
-  const now = new Date();
-  const bogotaMs = now.getTime() - (5 * 60 * 60 * 1000);
-  const d = new Date(bogotaMs);
-  const pad = n => String(n).padStart(2, "0");
-  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:00`;
-}
-
-function getBogotaDateStr(offsetDays = 0) {
-  const bogotaMs = Date.now() - (5 * 60 * 60 * 1000) + (offsetDays * 86400000);
-  const d = new Date(bogotaMs);
-  const pad = n => String(n).padStart(2, "0");
-  return `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())}`;
-}
-
-function formatShortTime(iso) {
-  if (!iso) return "—";
-  const [datePart, timePart] = iso.split("T");
-  const today = getBogotaDateStr(0);
-  const tomorrow = getBogotaDateStr(1);
-  let dayLabel = datePart.slice(5); // MM-DD
-  if (datePart === today) dayLabel = "Hoy";
-  else if (datePart === tomorrow) dayLabel = "Mañ";
-  return `${dayLabel} ${timePart}`;
-}
-
-function evalStatus(wind, wave) {
-  const t = state.thresholds;
-  const w = (wind == null) ? -1 : wind;
-  const h = (wave == null) ? -1 : wave;
-  if (w >= t.wBad || h >= t.hBad) return { cls: "bad", label: "Adverso", emoji: "🔴" };
-  if (w >= t.wWarn || h >= t.hWarn) return { cls: "warn", label: "Precaución", emoji: "🟡" };
-  return { cls: "ok", label: "Favorable", emoji: "🟢" };
-}
-
-// Flecha meteorológica: 0° = viene del Norte -> apunta hacia el Sur (180°)
-function windArrow(deg) {
-  if (deg == null) return "";
-  const rot = (deg + 180) % 360;
-  return `<span class="arrow" style="transform:rotate(${rot}deg)" title="Desde ${Math.round(deg)}°">↑</span>`;
-}
-
-// Flecha oceanográfica: 0° = fluye hacia el Norte -> apunta al Norte (0°)
-function currentArrow(deg) {
-  if (deg == null) return "";
-  return `<span class="arrow" style="transform:rotate(${Math.round(deg)}deg)" title="Hacia ${Math.round(deg)}°">↑</span>`;
-}
-
-// --- Carga de datos Open-Meteo (batch 2 requests) + Caché localStorage ---
-async function loadData(forceRefresh = false) {
-  const cacheKey = `aed_cache_${state.model}`;
-  const cached = loadJSON(cacheKey, null);
-  const now = Date.now();
-
-  if (!forceRefresh && cached && (now - cached.updatedAt < CACHE_TTL_MS)) {
-    applyDataset(cached, false);
-    return;
-  }
-
-  const badge = document.getElementById("status-badge");
-  badge.className = "badge";
-  badge.textContent = `Descargando ${MODELS[state.model].label}…`;
-
-  const lats = state.stations.map(s => s.lat).join(",");
-  const lons = state.stations.map(s => s.lon).join(",");
-  const m = MODELS[state.model];
-
-  const urlForecast = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation&wind_speed_unit=kn&cell_selection=sea&timezone=America/Bogota&forecast_days=3&models=${m.forecast}`;
-  const urlMarine = `https://marine-api.open-meteo.com/v1/marine?latitude=${lats}&longitude=${lons}&hourly=wave_height,wave_period,wave_direction,wind_wave_height,swell_wave_height,ocean_current_velocity,ocean_current_direction&cell_selection=sea&timezone=America/Bogota&forecast_days=3&models=${m.marine}`;
-
-  try {
-    const [r1, r2] = await Promise.all([fetch(urlForecast), fetch(urlMarine)]);
-    if (!r1.ok || !r2.ok) throw new Error(`HTTP ${r1.status}/${r2.status}`);
-
-    const [txt1, txt2] = await Promise.all([r1.text(), r2.text()]);
-    const bytes = txt1.length + txt2.length;
-
-    const j1 = JSON.parse(txt1);
-    const j2 = JSON.parse(txt2);
-    const arr1 = Array.isArray(j1) ? j1 : [j1];
-    const arr2 = Array.isArray(j2) ? j2 : [j2];
-
-    const byId = {};
-    state.stations.forEach((st, idx) => {
-      const fh = (arr1[idx] && arr1[idx].hourly) || {};
-      const mh = (arr2[idx] && arr2[idx].hourly) || {};
-      byId[st.id] = {
-        times:  fh.time || mh.time || [],
-        wind:   fh.wind_speed_10m || [],
-        gusts:  fh.wind_gusts_10m || [],
-        wdir:   fh.wind_direction_10m || [],
-        rain:   fh.precipitation || [],
-        wave:   mh.wave_height || [],
-        period: mh.wave_period || [],
-        wwave:  mh.wind_wave_height || [],
-        swell:  mh.swell_wave_height || [],
-        cvel:   mh.ocean_current_velocity || [],
-        cdir:   mh.ocean_current_direction || []
-      };
-    });
-
-    const payload = { byId, updatedAt: Date.now(), bytes, model: state.model };
-    try { localStorage.setItem(cacheKey, JSON.stringify(payload)); } catch (e) {}
-    applyDataset(payload, false);
-    if (forceRefresh) showToast("Datos actualizados");
-  } catch (err) {
-    if (cached) {
-      applyDataset(cached, true);
-      showToast("Sin conexión: mostrando último caché");
-    } else {
-      badge.className = "badge error";
-      badge.textContent = "Error de conexión sin caché disponible";
+    // --- Utilidades ---
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(fallback));
+      }
     }
-  }
-}
 
-function applyDataset(payload, isOffline) {
-  state.data = { ...payload, offline: isOffline };
-  const sample = payload.byId[state.selectedId] || Object.values(payload.byId)[0];
-  const nowPrefix = getBogotaNowPrefix();
-  let idx = sample && sample.times ? sample.times.indexOf(nowPrefix) : 0;
-  if (idx < 0) idx = 0;
-  state.nowIdx = idx;
-  renderAll();
-}
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
 
-// --- Controles de UI ---
-function setModel(model) {
-  if (state.model === model) return;
-  state.model = model;
-  document.getElementById("btn-ecmwf").classList.toggle("active", model === "ecmwf");
-  document.getElementById("btn-gfs").classList.toggle("active", model === "gfs");
-  loadData(false);
-}
+    function fmt(val, dec = 1) {
+      return (val === null || val === undefined || Number.isNaN(val)) ? "—" : Number(val).toFixed(dec);
+    }
 
-function setFilter(flt) {
-  state.filter = flt;
-  document.getElementById("flt-prio").classList.toggle("active", flt === "prio");
-  document.getElementById("flt-all").classList.toggle("active", flt === "all");
-  const visible = getVisibleStations();
-  if (!visible.some(s => s.id === state.selectedId)) {
-    state.selectedId = visible[0].id;
-  }
-  renderAll();
-}
+    // Obtiene cadena YYYY-MM-DDTHH:00 en hora Colombia (America/Bogota, UTC-5 fijo)
+    function getBogotaNowPrefix() {
+      const now = new Date();
+      const bogotaMs = now.getTime() - (5 * 60 * 60 * 1000);
+      const d = new Date(bogotaMs);
+      const pad = n => String(n).padStart(2, "0");
+      return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}T${pad(d.getUTCHours())}:00`;
+    }
 
-function setHorizon(h) {
-  state.horizon = h;
-  [24, 48, 72].forEach(v => document.getElementById(`h-${v}`).classList.toggle("active", v === h));
-  renderTables();
-}
+    function getBogotaDateStr(offsetDays = 0) {
+      const bogotaMs = Date.now() - (5 * 60 * 60 * 1000) + (offsetDays * 86400000);
+      const d = new Date(bogotaMs);
+      const pad = n => String(n).padStart(2, "0");
+      return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+    }
 
-function setStep(s) {
-  state.step = s;
-  [1, 3].forEach(v => document.getElementById(`s-${v}`).classList.toggle("active", v === s));
-  renderTables();
-}
+    function formatShortTime(iso) {
+      if (!iso) return "—";
+      const [datePart, timePart] = iso.split("T");
+      const today = getBogotaDateStr(0);
+      const tomorrow = getBogotaDateStr(1);
+      let dayLabel = datePart.slice(5); // MM-DD
+      if (datePart === today) dayLabel = "Hoy";
+      else if (datePart === tomorrow) dayLabel = "Mañ";
+      return `${dayLabel} ${timePart}`;
+    }
 
-function selectStation(id) {
-  state.selectedId = id;
-  renderAll();
-}
+    function evalStatus(wind, wave) {
+      const t = state.thresholds;
+      const w = (wind == null) ? -1 : wind;
+      const h = (wave == null) ? -1 : wave;
+      if (w >= t.wBad || h >= t.hBad) return { cls: "bad", label: "Adverso", emoji: "🔴" };
+      if (w >= t.wWarn || h >= t.hWarn) return { cls: "warn", label: "Precaución", emoji: "🟡" };
+      return { cls: "ok", label: "Favorable", emoji: "🟢" };
+    }
 
-function getVisibleStations() {
-  return state.filter === "prio" ? state.stations.filter(s => s.prio) : state.stations;
-}
+    // Flecha meteorológica: 0° = viene del Norte -> apunta hacia el Sur (180°)
+    function windArrow(deg) {
+      if (deg == null) return "";
+      const rot = (deg + 180) % 360;
+      return `<span class="arrow" style="transform:rotate(${rot}deg)" title="Desde ${Math.round(deg)}°">↑</span>`;
+    }
 
-// --- Renderizado ---
-function renderAll() {
-  if (!state.data) return;
-  renderStatusBadge();
-  renderCards();
-  renderTables();
-  renderCharts();
-  renderMap();
-  renderConfigForm();
-}
+    // Flecha oceanográfica: 0° = fluye hacia el Norte -> apunta al Norte (0°)
+    function currentArrow(deg) {
+      if (deg == null) return "";
+      return `<span class="arrow" style="transform:rotate(${Math.round(deg)}deg)" title="Hacia ${Math.round(deg)}°">↑</span>`;
+    }
 
-function renderStatusBadge() {
-  const badge = document.getElementById("status-badge");
-  const d = new Date(state.data.updatedAt);
-  const hhmm = d.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit", hour12: false });
-  const kb = (state.data.bytes / 1024).toFixed(1);
-  if (state.data.offline) {
-    badge.className = "badge offline";
-    badge.textContent = `Modo offline (último caché ${hhmm}) · ${kb} KB`;
-  } else {
-    badge.className = "badge";
-    badge.textContent = `${MODELS[state.model].label} · Act. ${hhmm} · ${kb} KB`;
-  }
-}
+    // --- Carga de datos Open-Meteo (batch 2 requests) + Caché localStorage ---
+    async function loadData(forceRefresh = false) {
+      const cacheKey = `aed_cache_${state.model}`;
+      const cached = loadJSON(cacheKey, null);
+      const now = Date.now();
 
-function buildSparklineSVG(windArr, waveArr, startIdx) {
-  const count = 24;
-  const W = 220, H = 36, pad = 3;
-  const sliceW = windArr.slice(startIdx, startIdx + count);
-  const sliceH = waveArr.slice(startIdx, startIdx + count);
+      if (!forceRefresh && cached && (now - cached.updatedAt < CACHE_TTL_MS)) {
+        applyDataset(cached, false);
+        return;
+      }
 
-  const maxW = Math.max(25, ...sliceW.filter(v => v != null));
-  const maxH = Math.max(2.5, ...sliceH.filter(v => v != null));
+      const badge = document.getElementById("status-badge");
+      badge.className = "badge";
+      badge.textContent = `Descargando ${MODELS[state.model].label}…`;
 
-  const toPath = (arr, maxVal) => {
-    let d = "";
-    arr.forEach((v, i) => {
-      if (v == null) return;
-      const x = pad + (i / (count - 1)) * (W - pad * 2);
-      const y = H - pad - (v / maxVal) * (H - pad * 2);
-      const prevNull = i === 0 || arr[i - 1] == null;
-      d += `${prevNull ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)} `;
-    });
-    return d;
-  };
+      const lats = state.stations.map(s => s.lat).join(",");
+      const lons = state.stations.map(s => s.lon).join(",");
+      const m = MODELS[state.model];
 
-  return `<svg class="spark-wrap" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+      const urlForecast = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,precipitation&wind_speed_unit=kn&cell_selection=sea&timezone=America/Bogota&forecast_days=3&models=${m.forecast}`;
+      const urlMarine = `https://marine-api.open-meteo.com/v1/marine?latitude=${lats}&longitude=${lons}&hourly=wave_height,wave_period,wave_direction,wind_wave_height,swell_wave_height,ocean_current_velocity,ocean_current_direction&cell_selection=sea&timezone=America/Bogota&forecast_days=3&models=${m.marine}`;
+
+      try {
+        const [r1, r2] = await Promise.all([fetch(urlForecast), fetch(urlMarine)]);
+        if (!r1.ok || !r2.ok) throw new Error(`HTTP ${r1.status}/${r2.status}`);
+
+        const [txt1, txt2] = await Promise.all([r1.text(), r2.text()]);
+        const bytes = txt1.length + txt2.length;
+
+        const j1 = JSON.parse(txt1);
+        const j2 = JSON.parse(txt2);
+        const arr1 = Array.isArray(j1) ? j1 : [j1];
+        const arr2 = Array.isArray(j2) ? j2 : [j2];
+
+        const byId = {};
+        state.stations.forEach((st, idx) => {
+          const fh = (arr1[idx] && arr1[idx].hourly) || {};
+          const mh = (arr2[idx] && arr2[idx].hourly) || {};
+          byId[st.id] = {
+            times: fh.time || mh.time || [],
+            wind: fh.wind_speed_10m || [],
+            gusts: fh.wind_gusts_10m || [],
+            wdir: fh.wind_direction_10m || [],
+            rain: fh.precipitation || [],
+            wave: mh.wave_height || [],
+            period: mh.wave_period || [],
+            wwave: mh.wind_wave_height || [],
+            swell: mh.swell_wave_height || [],
+            cvel: mh.ocean_current_velocity || [],
+            cdir: mh.ocean_current_direction || []
+          };
+        });
+
+        const payload = { byId, updatedAt: Date.now(), bytes, model: state.model };
+        try { localStorage.setItem(cacheKey, JSON.stringify(payload)); } catch (e) { }
+        applyDataset(payload, false);
+        if (forceRefresh) showToast("Datos actualizados");
+      } catch (err) {
+        if (cached) {
+          applyDataset(cached, true);
+          showToast("Sin conexión: mostrando último caché");
+        } else {
+          badge.className = "badge error";
+          badge.textContent = "Error de conexión sin caché disponible";
+        }
+      }
+    }
+
+    function applyDataset(payload, isOffline) {
+      state.data = { ...payload, offline: isOffline };
+      const sample = payload.byId[state.selectedId] || Object.values(payload.byId)[0];
+      const nowPrefix = getBogotaNowPrefix();
+      let idx = sample && sample.times ? sample.times.indexOf(nowPrefix) : 0;
+      if (idx < 0) idx = 0;
+      state.nowIdx = idx;
+      renderAll();
+    }
+
+    // --- Controles de UI ---
+    function setModel(model) {
+      if (state.model === model) return;
+      state.model = model;
+      document.getElementById("btn-ecmwf").classList.toggle("active", model === "ecmwf");
+      document.getElementById("btn-gfs").classList.toggle("active", model === "gfs");
+      loadData(false);
+    }
+
+    function setFilter(flt) {
+      state.filter = flt;
+      document.getElementById("flt-prio").classList.toggle("active", flt === "prio");
+      document.getElementById("flt-all").classList.toggle("active", flt === "all");
+      const visible = getVisibleStations();
+      if (!visible.some(s => s.id === state.selectedId)) {
+        state.selectedId = visible[0].id;
+      }
+      renderAll();
+    }
+
+    function setHorizon(h) {
+      state.horizon = h;
+      [24, 48, 72].forEach(v => document.getElementById(`h-${v}`).classList.toggle("active", v === h));
+      renderTables();
+    }
+
+    function setStep(s) {
+      state.step = s;
+      [1, 3].forEach(v => document.getElementById(`s-${v}`).classList.toggle("active", v === s));
+      renderTables();
+    }
+
+    function selectStation(id) {
+      state.selectedId = id;
+      renderAll();
+    }
+
+    function getVisibleStations() {
+      return state.filter === "prio" ? state.stations.filter(s => s.prio) : state.stations;
+    }
+
+    // --- Renderizado ---
+    function renderAll() {
+      if (!state.data) return;
+      renderStatusBadge();
+      renderCards();
+      renderTables();
+      renderCharts();
+      renderMap();
+      renderConfigForm();
+    }
+
+    function renderStatusBadge() {
+      const badge = document.getElementById("status-badge");
+      const d = new Date(state.data.updatedAt);
+      const hhmm = d.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit", hour12: false });
+      const kb = (state.data.bytes / 1024).toFixed(1);
+      if (state.data.offline) {
+        badge.className = "badge offline";
+        badge.textContent = `Modo offline (último caché ${hhmm}) · ${kb} KB`;
+      } else {
+        badge.className = "badge";
+        badge.textContent = `${MODELS[state.model].label} · Act. ${hhmm} · ${kb} KB`;
+      }
+    }
+
+    function buildSparklineSVG(windArr, waveArr, startIdx) {
+      const count = 24;
+      const W = 220, H = 36, pad = 3;
+      const sliceW = windArr.slice(startIdx, startIdx + count);
+      const sliceH = waveArr.slice(startIdx, startIdx + count);
+
+      const maxW = Math.max(25, ...sliceW.filter(v => v != null));
+      const maxH = Math.max(2.5, ...sliceH.filter(v => v != null));
+
+      const toPath = (arr, maxVal) => {
+        let d = "";
+        arr.forEach((v, i) => {
+          if (v == null) return;
+          const x = pad + (i / (count - 1)) * (W - pad * 2);
+          const y = H - pad - (v / maxVal) * (H - pad * 2);
+          const prevNull = i === 0 || arr[i - 1] == null;
+          d += `${prevNull ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)} `;
+        });
+        return d;
+      };
+
+      return `<svg class="spark-wrap" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
     <path d="${toPath(sliceW, maxW)}" fill="none" stroke="#0f3d5e" stroke-width="1.8" opacity="0.85"/>
     <path d="${toPath(sliceH, maxH)}" fill="none" stroke="#0284c7" stroke-width="2"/>
   </svg>`;
-}
+    }
 
-function renderCards() {
-  const container = document.getElementById("cards-container");
-  const visible = getVisibleStations();
-  container.className = "cards-grid" + (state.filter === "all" ? " all-mode" : "");
+    function renderCards() {
+      const container = document.getElementById("cards-container");
+      const visible = getVisibleStations();
+      container.className = "cards-grid" + (state.filter === "all" ? " all-mode" : "");
 
-  container.innerHTML = visible.map(st => {
-    const d = state.data.byId[st.id];
-    const i = state.nowIdx;
-    const w = d ? d.wind[i] : null;
-    const wd = d ? d.wdir[i] : null;
-    const h = d ? d.wave[i] : null;
-    const status = evalStatus(w, h);
-    const sel = st.id === state.selectedId ? " selected" : "";
+      container.innerHTML = visible.map(st => {
+        const d = state.data.byId[st.id];
+        const i = state.nowIdx;
+        const w = d ? d.wind[i] : null;
+        const wd = d ? d.wdir[i] : null;
+        const h = d ? d.wave[i] : null;
+        const status = evalStatus(w, h);
+        const sel = st.id === state.selectedId ? " selected" : "";
 
-    return `<article class="card${sel}" onclick="selectStation('${st.id}')">
+        return `<article class="card${sel}" onclick="selectStation('${st.id}')">
       <div class="card-top">
         <div><span class="st-name">${st.id}</span><span class="st-depth">${st.depth}</span></div>
         <span class="pill ${status.cls}">${status.emoji} ${status.label}</span>
@@ -932,33 +1118,33 @@ function renderCards() {
       ${d ? buildSparklineSVG(d.wind, d.wave, i) : ""}
       <div class="spark-legend"><span>Tendencia 24h</span><span>━ Viento · <span style="color:#0284c7">━ Ola</span></span></div>
     </article>`;
-  }).join("");
-}
+      }).join("");
+    }
 
-function renderTables() {
-  const stId = state.selectedId;
-  const d = state.data.byId[stId];
-  document.getElementById("table-title").textContent = `Pronóstico horario — ${stId}`;
-  if (!d) return;
+    function renderTables() {
+      const stId = state.selectedId;
+      const d = state.data.byId[stId];
+      document.getElementById("table-title").textContent = `Pronóstico horario — ${stId}`;
+      if (!d) return;
 
-  const end = Math.min(d.times.length, state.nowIdx + state.horizon + 1);
-  let simpleRows = "";
-  let techRows = "";
+      const end = Math.min(d.times.length, state.nowIdx + state.horizon + 1);
+      let simpleRows = "";
+      let techRows = "";
 
-  for (let i = state.nowIdx; i < end; i += state.step) {
-    const isNow = i === state.nowIdx;
-    const w = d.wind[i], h = d.wave[i];
-    const st = evalStatus(w, h);
-    const tLabel = formatShortTime(d.times[i]);
+      for (let i = state.nowIdx; i < end; i += state.step) {
+        const isNow = i === state.nowIdx;
+        const w = d.wind[i], h = d.wave[i];
+        const st = evalStatus(w, h);
+        const tLabel = formatShortTime(d.times[i]);
 
-    simpleRows += `<tr class="${isNow ? "now-row" : ""}">
+        simpleRows += `<tr class="${isNow ? "now-row" : ""}">
       <td>${tLabel}</td>
       <td><span class="dot ${st.cls}" title="${st.label}"></span></td>
       <td>${fmt(w, 1)} kt ${windArrow(d.wdir[i])}</td>
       <td>${fmt(h, 2)} m</td>
     </tr>`;
 
-    techRows += `<tr class="${isNow ? "now-row" : ""}">
+        techRows += `<tr class="${isNow ? "now-row" : ""}">
       <td>${tLabel}</td>
       <td>${fmt(w, 1)} kt</td>
       <td>${fmt(d.gusts[i], 1)} kt</td>
@@ -970,197 +1156,197 @@ function renderTables() {
       <td>${fmt(d.rain[i], 1)} mm</td>
       <td>${fmt(d.cvel[i], 2)} m/s ${currentArrow(d.cdir[i])}</td>
     </tr>`;
-  }
+      }
 
-  document.getElementById("simple-tbody").innerHTML = simpleRows;
-  document.getElementById("tech-tbody").innerHTML = techRows;
-}
+      document.getElementById("simple-tbody").innerHTML = simpleRows;
+      document.getElementById("tech-tbody").innerHTML = techRows;
+    }
 
-// --- Gráficos SVG Interactivos (72h) ---
-function drawLineChart(svgId, tipId, times, seriesA, seriesB, unit, warnVal, badVal, colorA, colorB, labelA, labelB) {
-  const svg = document.getElementById(svgId);
-  const tip = document.getElementById(tipId);
-  const W = 700, H = 180, pL = 38, pR = 14, pT = 14, pB = 26;
-  const n = times.length;
-  if (!n) return;
+    // --- Gráficos SVG Interactivos (72h) ---
+    function drawLineChart(svgId, tipId, times, seriesA, seriesB, unit, warnVal, badVal, colorA, colorB, labelA, labelB) {
+      const svg = document.getElementById(svgId);
+      const tip = document.getElementById(tipId);
+      const W = 700, H = 180, pL = 38, pR = 14, pT = 14, pB = 26;
+      const n = times.length;
+      if (!n) return;
 
-  const allVals = [...seriesA, ...seriesB, badVal * 1.15].filter(v => v != null);
-  const maxVal = Math.max(1, ...allVals);
+      const allVals = [...seriesA, ...seriesB, badVal * 1.15].filter(v => v != null);
+      const maxVal = Math.max(1, ...allVals);
 
-  const xOf = i => pL + (i / Math.max(1, n - 1)) * (W - pL - pR);
-  const yOf = v => H - pB - (v / maxVal) * (H - pT - pB);
+      const xOf = i => pL + (i / Math.max(1, n - 1)) * (W - pL - pR);
+      const yOf = v => H - pB - (v / maxVal) * (H - pT - pB);
 
-  const buildPath = arr => {
-    let d = "";
-    arr.forEach((v, i) => {
-      if (v == null) return;
-      const prevNull = i === 0 || arr[i - 1] == null;
-      d += `${prevNull ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)} `;
-    });
-    return d;
-  };
+      const buildPath = arr => {
+        let d = "";
+        arr.forEach((v, i) => {
+          if (v == null) return;
+          const prevNull = i === 0 || arr[i - 1] == null;
+          d += `${prevNull ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)} `;
+        });
+        return d;
+      };
 
-  let grid = "";
-  for (let g = 0; g <= 4; g++) {
-    const val = (maxVal / 4) * g;
-    const y = yOf(val);
-    grid += `<line x1="${pL}" y1="${y}" x2="${W-pR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>
-             <text x="${pL-5}" y="${y+3}" font-size="10" fill="#64748b" text-anchor="end">${val.toFixed(unit==="m"?1:0)}</text>`;
-  }
+      let grid = "";
+      for (let g = 0; g <= 4; g++) {
+        const val = (maxVal / 4) * g;
+        const y = yOf(val);
+        grid += `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>
+             <text x="${pL - 5}" y="${y + 3}" font-size="10" fill="#64748b" text-anchor="end">${val.toFixed(unit === "m" ? 1 : 0)}</text>`;
+      }
 
-  // Etiquetas eje X cada 12h
-  let xLabels = "";
-  for (let i = 0; i < n; i += 12) {
-    const x = xOf(i);
-    xLabels += `<text x="${x}" y="${H-8}" font-size="10" fill="#64748b" text-anchor="middle">${formatShortTime(times[i])}</text>`;
-  }
+      // Etiquetas eje X cada 12h
+      let xLabels = "";
+      for (let i = 0; i < n; i += 12) {
+        const x = xOf(i);
+        xLabels += `<text x="${x}" y="${H - 8}" font-size="10" fill="#64748b" text-anchor="middle">${formatShortTime(times[i])}</text>`;
+      }
 
-  const yWarn = yOf(warnVal), yBad = yOf(badVal);
-  const xNow = xOf(state.nowIdx);
+      const yWarn = yOf(warnVal), yBad = yOf(badVal);
+      const xNow = xOf(state.nowIdx);
 
-  svg.innerHTML = `
+      svg.innerHTML = `
     ${grid}
     ${xLabels}
-    <line x1="${pL}" y1="${yWarn}" x2="${W-pR}" y2="${yWarn}" stroke="#f59e0b" stroke-dasharray="4 3" stroke-width="1.2"/>
-    <line x1="${pL}" y1="${yBad}" x2="${W-pR}" y2="${yBad}" stroke="#ef4444" stroke-dasharray="4 3" stroke-width="1.2"/>
-    <line x1="${xNow}" y1="${pT}" x2="${xNow}" y2="${H-pB}" stroke="#0f3d5e" stroke-dasharray="2 2" stroke-width="1" opacity="0.6"/>
+    <line x1="${pL}" y1="${yWarn}" x2="${W - pR}" y2="${yWarn}" stroke="#f59e0b" stroke-dasharray="4 3" stroke-width="1.2"/>
+    <line x1="${pL}" y1="${yBad}" x2="${W - pR}" y2="${yBad}" stroke="#ef4444" stroke-dasharray="4 3" stroke-width="1.2"/>
+    <line x1="${xNow}" y1="${pT}" x2="${xNow}" y2="${H - pB}" stroke="#0f3d5e" stroke-dasharray="2 2" stroke-width="1" opacity="0.6"/>
     <path d="${buildPath(seriesB)}" fill="none" stroke="${colorB}" stroke-width="1.6" stroke-dasharray="4 2"/>
     <path d="${buildPath(seriesA)}" fill="none" stroke="${colorA}" stroke-width="2.2"/>
-    <line id="${svgId}-cursor" x1="0" y1="${pT}" x2="0" y2="${H-pB}" stroke="#334155" stroke-width="1" visibility="hidden"/>
+    <line id="${svgId}-cursor" x1="0" y1="${pT}" x2="0" y2="${H - pB}" stroke="#334155" stroke-width="1" visibility="hidden"/>
   `;
 
-  const cursor = document.getElementById(`${svgId}-cursor`);
-  const handleMove = (clientX) => {
-    const rect = svg.getBoundingClientRect();
-    const relX = ((clientX - rect.left) / rect.width) * W;
-    const idx = Math.max(0, Math.min(n - 1, Math.round(((relX - pL) / (W - pL - pR)) * (n - 1))));
-    const cx = xOf(idx);
-    cursor.setAttribute("x1", cx);
-    cursor.setAttribute("x2", cx);
-    cursor.setAttribute("visibility", "visible");
+      const cursor = document.getElementById(`${svgId}-cursor`);
+      const handleMove = (clientX) => {
+        const rect = svg.getBoundingClientRect();
+        const relX = ((clientX - rect.left) / rect.width) * W;
+        const idx = Math.max(0, Math.min(n - 1, Math.round(((relX - pL) / (W - pL - pR)) * (n - 1))));
+        const cx = xOf(idx);
+        cursor.setAttribute("x1", cx);
+        cursor.setAttribute("x2", cx);
+        cursor.setAttribute("visibility", "visible");
 
-    tip.style.display = "block";
-    tip.innerHTML = `<strong>${formatShortTime(times[idx])}</strong><br>${labelA}: ${fmt(seriesA[idx], unit==="m"?2:1)} ${unit}<br>${labelB}: ${fmt(seriesB[idx], unit==="m"?2:1)} ${unit}`;
-    const leftPct = (cx / W) * 100;
-    tip.style.left = leftPct > 68 ? `calc(${leftPct}% - 135px)` : `calc(${leftPct}% + 8px)`;
-    tip.style.top = "28px";
-  };
+        tip.style.display = "block";
+        tip.innerHTML = `<strong>${formatShortTime(times[idx])}</strong><br>${labelA}: ${fmt(seriesA[idx], unit === "m" ? 2 : 1)} ${unit}<br>${labelB}: ${fmt(seriesB[idx], unit === "m" ? 2 : 1)} ${unit}`;
+        const leftPct = (cx / W) * 100;
+        tip.style.left = leftPct > 68 ? `calc(${leftPct}% - 135px)` : `calc(${leftPct}% + 8px)`;
+        tip.style.top = "28px";
+      };
 
-  svg.onmousemove = e => handleMove(e.clientX);
-  svg.ontouchmove = e => { if (e.touches[0]) handleMove(e.touches[0].clientX); };
-  svg.onmouseleave = () => { tip.style.display = "none"; cursor.setAttribute("visibility", "hidden"); };
-}
+      svg.onmousemove = e => handleMove(e.clientX);
+      svg.ontouchmove = e => { if (e.touches[0]) handleMove(e.touches[0].clientX); };
+      svg.onmouseleave = () => { tip.style.display = "none"; cursor.setAttribute("visibility", "hidden"); };
+    }
 
-function renderCharts() {
-  const stId = state.selectedId;
-  const d = state.data.byId[stId];
-  if (!d) return;
-  document.getElementById("wind-chart-label").textContent = `Viento sostenido y Rachas (72h) — ${stId}`;
-  document.getElementById("wave-chart-label").textContent = `Altura de Ola y Mar de Fondo / Swell (72h) — ${stId}`;
+    function renderCharts() {
+      const stId = state.selectedId;
+      const d = state.data.byId[stId];
+      if (!d) return;
+      document.getElementById("wind-chart-label").textContent = `Viento sostenido y Rachas (72h) — ${stId}`;
+      document.getElementById("wave-chart-label").textContent = `Altura de Ola y Mar de Fondo / Swell (72h) — ${stId}`;
 
-  drawLineChart("wind-svg", "wind-tip", d.times, d.wind, d.gusts, "kt",
-    state.thresholds.wWarn, state.thresholds.wBad, "#0f3d5e", "#64748b", "Viento", "Rachas");
-  drawLineChart("wave-svg", "wave-tip", d.times, d.wave, d.swell, "m",
-    state.thresholds.hWarn, state.thresholds.hBad, "#0284c7", "#0ea5e9", "Ola", "Swell");
-}
+      drawLineChart("wind-svg", "wind-tip", d.times, d.wind, d.gusts, "kt",
+        state.thresholds.wWarn, state.thresholds.wBad, "#0f3d5e", "#64748b", "Viento", "Rachas");
+      drawLineChart("wave-svg", "wave-tip", d.times, d.wave, d.swell, "m",
+        state.thresholds.hWarn, state.thresholds.hBad, "#0284c7", "#0ea5e9", "Ola", "Swell");
+    }
 
-// --- Mapa esquemático SVG (0 KB) ---
-function renderMap() {
-  const svg = document.getElementById("map-svg");
-  const W = 600, H = 400;
-  const minLat = 11.15, maxLat = 12.15, minLon = -74.35, maxLon = -72.85;
-  const proj = (lat, lon) => [
-    ((lon - minLon) / (maxLon - minLon)) * W,
-    H - ((lat - minLat) / (maxLat - minLat)) * H
-  ];
+    // --- Mapa esquemático SVG (0 KB) ---
+    function renderMap() {
+      const svg = document.getElementById("map-svg");
+      const W = 600, H = 400;
+      const minLat = 11.15, maxLat = 12.15, minLon = -74.35, maxLon = -72.85;
+      const proj = (lat, lon) => [
+        ((lon - minLon) / (maxLon - minLon)) * W,
+        H - ((lat - minLat) / (maxLat - minLat)) * H
+      ];
 
-  // Línea costera esquemática aproximada (Santa Marta -> Cabo San Agustín -> Riohacha)
-  const coastPts = [
-    [11.15, -74.35], [11.24, -74.21], [11.33, -74.08], [11.28, -73.80],
-    [11.26, -73.58], [11.35, -73.32], [11.43, -73.12], [11.55, -72.91],
-    [11.62, -72.85], [11.15, -72.85]
-  ].map(p => proj(p[0], p[1]).map(n => n.toFixed(1)).join(",")).join(" ");
+      // Línea costera esquemática aproximada (Santa Marta -> Cabo San Agustín -> Riohacha)
+      const coastPts = [
+        [11.15, -74.35], [11.24, -74.21], [11.33, -74.08], [11.28, -73.80],
+        [11.26, -73.58], [11.35, -73.32], [11.43, -73.12], [11.55, -72.91],
+        [11.62, -72.85], [11.15, -72.85]
+      ].map(p => proj(p[0], p[1]).map(n => n.toFixed(1)).join(",")).join(" ");
 
-  // Polígono aproximado del Área AED
-  const polyPts = [
-    [12.08, -73.72], [12.08, -73.50], [11.75, -73.40], [11.50, -73.42],
-    [11.50, -73.90], [11.82, -73.90]
-  ].map(p => proj(p[0], p[1]).map(n => n.toFixed(1)).join(",")).join(" ");
+      // Polígono aproximado del Área AED
+      const polyPts = [
+        [12.08, -73.72], [12.08, -73.50], [11.75, -73.40], [11.50, -73.42],
+        [11.50, -73.90], [11.82, -73.90]
+      ].map(p => proj(p[0], p[1]).map(n => n.toFixed(1)).join(",")).join(" ");
 
-  const cities = [
-    { name: "Santa Marta", lat: 11.24, lon: -74.20 },
-    { name: "Cabo San Agustín", lat: 11.26, lon: -73.60 },
-    { name: "Riohacha", lat: 11.54, lon: -72.91 }
-  ].map(c => {
-    const [x, y] = proj(c.lat, c.lon);
-    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#78350f"/>
-            <text x="${(x+5).toFixed(1)}" y="${(y+4).toFixed(1)}" font-size="10" font-weight="700" fill="#78350f">${c.name}</text>`;
-  }).join("");
+      const cities = [
+        { name: "Santa Marta", lat: 11.24, lon: -74.20 },
+        { name: "Cabo San Agustín", lat: 11.26, lon: -73.60 },
+        { name: "Riohacha", lat: 11.54, lon: -72.91 }
+      ].map(c => {
+        const [x, y] = proj(c.lat, c.lon);
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#78350f"/>
+            <text x="${(x + 5).toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="10" font-weight="700" fill="#78350f">${c.name}</text>`;
+      }).join("");
 
-  const colorMap = { ok: "#16a34a", warn: "#f59e0b", bad: "#dc2626" };
-  const dots = state.stations.map(st => {
-    const [x, y] = proj(st.lat, st.lon);
-    const d = state.data.byId[st.id];
-    const status = d ? evalStatus(d.wind[state.nowIdx], d.wave[state.nowIdx]) : { cls: "ok" };
-    const sel = st.id === state.selectedId;
-    return `<g class="map-station" onclick="selectStation('${st.id}')">
+      const colorMap = { ok: "#16a34a", warn: "#f59e0b", bad: "#dc2626" };
+      const dots = state.stations.map(st => {
+        const [x, y] = proj(st.lat, st.lon);
+        const d = state.data.byId[st.id];
+        const status = d ? evalStatus(d.wind[state.nowIdx], d.wave[state.nowIdx]) : { cls: "ok" };
+        const sel = st.id === state.selectedId;
+        return `<g class="map-station" onclick="selectStation('${st.id}')">
       ${sel ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="12" fill="none" stroke="#0f3d5e" stroke-width="2.5"/>` : ""}
       <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${colorMap[status.cls]}" stroke="#fff" stroke-width="2"/>
-      <text x="${(x+10).toFixed(1)}" y="${(y+4).toFixed(1)}">${st.id}</text>
+      <text x="${(x + 10).toFixed(1)}" y="${(y + 4).toFixed(1)}">${st.id}</text>
     </g>`;
-  }).join("");
+      }).join("");
 
-  svg.innerHTML = `
+      svg.innerHTML = `
     <polygon points="${coastPts}" fill="#e7e5d8" stroke="#a8a29e" stroke-width="1.5"/>
     <polygon points="${polyPts}" fill="rgba(15,61,94,0.08)" stroke="#0f3d5e" stroke-width="1.5" stroke-dasharray="5 3"/>
     <text x="16" y="24" font-size="11" font-weight="700" fill="#0f3d5e">MAR CARIBE (Área AED)</text>
     ${cities}
     ${dots}
   `;
-}
-
-// --- Resumen ultra compacto para WhatsApp ---
-function copyWhatsApp() {
-  if (!state.data) return;
-  const visible = getVisibleStations();
-  const lines = [`🌊 *Pronóstico Marino AED (${MODELS[state.model].label})*`];
-
-  visible.forEach(st => {
-    const d = state.data.byId[st.id];
-    if (!d) return;
-    lines.push(`\n*${st.id}* (${st.depth}):`);
-    const end = Math.min(d.times.length, state.nowIdx + 25);
-    for (let i = state.nowIdx; i < end; i += 3) {
-      const w = d.wind[i], h = d.wave[i];
-      const s = evalStatus(w, h);
-      lines.push(`${s.emoji} ${formatShortTime(d.times[i])} | ${fmt(w,1)}kt | ${fmt(h,2)}m`);
     }
-  });
 
-  const text = lines.join("\n");
-  const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.select();
-  try {
-    document.execCommand("copy");
-    showToast("Resumen copiado para WhatsApp");
-  } catch (e) {
-    showToast("No se pudo copiar automáticamente");
-  }
-  document.body.removeChild(ta);
-}
+    // --- Resumen ultra compacto para WhatsApp ---
+    function copyWhatsApp() {
+      if (!state.data) return;
+      const visible = getVisibleStations();
+      const lines = [`🌊 *Pronóstico Marino AED (${MODELS[state.model].label})*`];
 
-// --- Configuración de umbrales y coordenadas ---
-function renderConfigForm() {
-  document.getElementById("th-w-warn").value = state.thresholds.wWarn;
-  document.getElementById("th-h-warn").value = state.thresholds.hWarn;
-  document.getElementById("th-w-bad").value  = state.thresholds.wBad;
-  document.getElementById("th-h-bad").value  = state.thresholds.hBad;
+      visible.forEach(st => {
+        const d = state.data.byId[st.id];
+        if (!d) return;
+        lines.push(`\n*${st.id}* (${st.depth}):`);
+        const end = Math.min(d.times.length, state.nowIdx + 25);
+        for (let i = state.nowIdx; i < end; i += 3) {
+          const w = d.wind[i], h = d.wave[i];
+          const s = evalStatus(w, h);
+          lines.push(`${s.emoji} ${formatShortTime(d.times[i])} | ${fmt(w, 1)}kt | ${fmt(h, 2)}m`);
+        }
+      });
 
-  document.getElementById("cfg-tbody").innerHTML = state.stations.map((st, idx) => `
+      const text = lines.join("\n");
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Resumen copiado para WhatsApp");
+      } catch (e) {
+        showToast("No se pudo copiar automáticamente");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // --- Configuración de umbrales y coordenadas ---
+    function renderConfigForm() {
+      document.getElementById("th-w-warn").value = state.thresholds.wWarn;
+      document.getElementById("th-h-warn").value = state.thresholds.hWarn;
+      document.getElementById("th-w-bad").value = state.thresholds.wBad;
+      document.getElementById("th-h-bad").value = state.thresholds.hBad;
+
+      document.getElementById("cfg-tbody").innerHTML = state.stations.map((st, idx) => `
     <tr>
       <td><strong>${st.id}</strong></td>
       <td>${st.depth}</td>
@@ -1168,46 +1354,47 @@ function renderConfigForm() {
       <td><input class="coord-input" type="number" step="0.001" id="lon-${idx}" value="${st.lon}"></td>
     </tr>
   `).join("");
-}
-
-function saveConfig() {
-  state.thresholds = {
-    wWarn: parseFloat(document.getElementById("th-w-warn").value) || 15,
-    hWarn: parseFloat(document.getElementById("th-h-warn").value) || 1.5,
-    wBad:  parseFloat(document.getElementById("th-w-bad").value)  || 22,
-    hBad:  parseFloat(document.getElementById("th-h-bad").value)  || 2.2
-  };
-  let coordsChanged = false;
-  state.stations.forEach((st, idx) => {
-    const newLat = parseFloat(document.getElementById(`lat-${idx}`).value);
-    const newLon = parseFloat(document.getElementById(`lon-${idx}`).value);
-    if (!Number.isNaN(newLat) && !Number.isNaN(newLon)) {
-      if (newLat !== st.lat || newLon !== st.lon) coordsChanged = true;
-      st.lat = newLat;
-      st.lon = newLon;
     }
-  });
-  localStorage.setItem("aed_thresholds_v1", JSON.stringify(state.thresholds));
-  localStorage.setItem("aed_stations_v1", JSON.stringify(state.stations));
-  showToast("Configuración guardada");
-  if (coordsChanged) loadData(true);
-  else renderAll();
-}
 
-function resetConfig() {
-  state.thresholds = JSON.parse(JSON.stringify(DEFAULT_THRESHOLDS));
-  state.stations = JSON.parse(JSON.stringify(DEFAULT_STATIONS));
-  localStorage.removeItem("aed_thresholds_v1");
-  localStorage.removeItem("aed_stations_v1");
-  showToast("Valores originales restaurados");
-  loadData(true);
-}
+    function saveConfig() {
+      state.thresholds = {
+        wWarn: parseFloat(document.getElementById("th-w-warn").value) || 15,
+        hWarn: parseFloat(document.getElementById("th-h-warn").value) || 1.5,
+        wBad: parseFloat(document.getElementById("th-w-bad").value) || 22,
+        hBad: parseFloat(document.getElementById("th-h-bad").value) || 2.2
+      };
+      let coordsChanged = false;
+      state.stations.forEach((st, idx) => {
+        const newLat = parseFloat(document.getElementById(`lat-${idx}`).value);
+        const newLon = parseFloat(document.getElementById(`lon-${idx}`).value);
+        if (!Number.isNaN(newLat) && !Number.isNaN(newLon)) {
+          if (newLat !== st.lat || newLon !== st.lon) coordsChanged = true;
+          st.lat = newLat;
+          st.lon = newLon;
+        }
+      });
+      localStorage.setItem("aed_thresholds_v1", JSON.stringify(state.thresholds));
+      localStorage.setItem("aed_stations_v1", JSON.stringify(state.stations));
+      showToast("Configuración guardada");
+      if (coordsChanged) loadData(true);
+      else renderAll();
+    }
 
-// Inicio automático
-window.onload = () => {
-  renderConfigForm();
-  loadData(false);
-};
-</script>
+    function resetConfig() {
+      state.thresholds = JSON.parse(JSON.stringify(DEFAULT_THRESHOLDS));
+      state.stations = JSON.parse(JSON.stringify(DEFAULT_STATIONS));
+      localStorage.removeItem("aed_thresholds_v1");
+      localStorage.removeItem("aed_stations_v1");
+      showToast("Valores originales restaurados");
+      loadData(true);
+    }
+
+    // Inicio automático
+    window.onload = () => {
+      renderConfigForm();
+      loadData(false);
+    };
+  </script>
 </body>
+
 </html>
